@@ -17,6 +17,7 @@ Python
 Git & GitHub
 SQL
 Responsive Design
+Java
 
 🌐 Tecnologías utilizadas
 
@@ -26,6 +27,7 @@ JavaScript
 Bootstrap
 Sass
 GitHub Pages
+Java
 
 📂 Secciones del Portfolio
 
