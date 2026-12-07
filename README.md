@@ -8,7 +8,7 @@ Este proyecto reúne información sobre mí, mis habilidades, proyectos y formas
 Soy estudiante de programación y egresado de la carrera de Data Science.
 Me interesa el desarrollo web, el análisis de datos y la creación de interfaces modernas y responsivas.
 
-Actualmente continúo ampliando mis conocimientos en:
+##Actualmente continúo ampliando mis conocimientos en:
 
 HTML5
 CSS3
@@ -19,7 +19,7 @@ SQL
 Responsive Design
 Java
 
-🌐 Tecnologías utilizadas
+##🌐 Tecnologías utilizadas
 
 HTML5
 CSS3
