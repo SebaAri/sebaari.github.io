@@ -31,11 +31,11 @@ Me interesa el desarrollo web, el análisis de datos y la creación de interface
 
 📂 Secciones del Portfolio
 
-Inicio
-Sobre mí
-Habilidades
-Proyectos
-Contacto
+-Inicio
+-Sobre mí
+-Habilidades
+-Proyectos
+-Contacto
 
 📸 Características
 
