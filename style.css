@@ -415,7 +415,7 @@ body {
   height: auto;
   object-fit: cover;
   display: block;
-  min-height: 0
+  
 }
 .g-items .back {
   background-color: rgba(0, 63, 71, 0.95);
