@@ -529,9 +529,34 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
 }
-.btn-project i {
-  font-size: 1.1rem;
+.project-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
 }
+
+.btn-project {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px; /* más compacto para que entren los dos en la tarjeta */
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-text-light);
+  border: 2px solid var(--color-text-light);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.85rem; /* un poco más chico para que no salte de línea */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+  z-index: 2;
+}
+
+
+
 
 .btn-disabled {
   opacity: 0.6;
