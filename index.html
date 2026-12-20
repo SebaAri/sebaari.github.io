@@ -196,30 +196,29 @@
       <!-- CONTACTO CON FORMSUBMIT -->
       <section id="contact" class="contact">
         <h2>Contacto</h2>
-        <form class="contact__form" id="contactForm" action="https://formsubmit.co/arielrobsebasti@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="📧 Nuevo mensaje del Portafolio" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value="https://sebaari.github.io/#contact" />
-          <input type="text" name="_honey" style="display: none" />
-          <div class="form-field">
-            <label class="form-field__label" for="name">Nombre</label>
-            <input class="form-field__input" type="text" id="name" name="name" placeholder="Tu nombre completo" required />
-          </div>
-          <div class="form-field">
-            <label class="form-field__label" for="email">Email</label>
-            <input class="form-field__input" type="email" id="email" name="email" placeholder="tu@email.com" required />
-          </div>
-          <div class="form-field">
-            <label class="form-field__label" for="message">Mensaje</label>
-            <textarea class="form-field__textarea" id="message" name="message" placeholder="Escribe tu mensaje aquí..." required></textarea>
-          </div>
-          <button type="submit" class="contact__submit" id="submitBtn">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Enviar mensaje</span>
-          </button>
-          <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
-        </form>
+       <form class="contact__form" id="contactForm" action="#" method="POST">
+  <!-- 🐝 honeypot anti-bot (debe quedar oculto y vacío) -->
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+  <div class="form-field">
+    <label class="form-field__label" for="name">Nombre</label>
+    <input class="form-field__input" type="text" id="name" name="name" placeholder="Tu nombre completo" required />
+  </div>
+  <div class="form-field">
+    <label class="form-field__label" for="email">Email</label>
+    <input class="form-field__input" type="email" id="email" name="email" placeholder="tu@email.com" required />
+  </div>
+  <div class="form-field">
+    <label class="form-field__label" for="message">Mensaje</label>
+    <textarea class="form-field__textarea" id="message" name="message" placeholder="Escribe tu mensaje aquí..." required></textarea>
+  </div>
+
+  <button type="submit" class="contact__submit" id="submitBtn">
+    <i class="fa-solid fa-paper-plane"></i>
+    <span>Enviar mensaje</span>
+  </button>
+  <div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+</form>
       </section>
     </main>
     <a href="#Header" class="link_up" aria-label="Volver arriba">&#8593;</a>
