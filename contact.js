@@ -1,9 +1,19 @@
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyz-MFras6NGiZWEQhv30FbAkzvPH373Yv0SEx8aWas_p3YQgY5xT7H89d1kDEMLP5w/exec'; // ej: https://script.google.com/macros/s/xxxx/exec
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyz-MFras6NGiZWEQhv30FbAkzvPH373Yv0SEx8aWas_p3YQgY5xT7H89d1kDEMLP5w/exec';
 
 document.addEventListener('DOMContentLoaded', function () {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
+
   contactForm.addEventListener('submit', handleSubmit);
+
+  // Evita que Alt + 4 (ArrowLeft con Bloq Num apagado) retroceda en el historial o mueva el scroll
+  contactForm.querySelectorAll('input, textarea').forEach(campo => {
+    campo.addEventListener('keydown', function (e) {
+      if (e.altKey && (e.key === 'ArrowLeft' || e.key === '4' || e.key === '6')) {
+        e.preventDefault();
+      }
+    });
+  });
 });
 
 async function handleSubmit(e) {
