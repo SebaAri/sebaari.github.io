@@ -6,13 +6,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
   contactForm.addEventListener('submit', handleSubmit);
 
-  // Evita que Alt + 4 (ArrowLeft con Bloq Num apagado) retroceda en el historial o mueva el scroll
-  contactForm.querySelectorAll('input, textarea').forEach(campo => {
-    campo.addEventListener('keydown', function (e) {
-      if (e.altKey && (e.key === 'ArrowLeft' || e.key === '4' || e.key === '6')) {
-        e.preventDefault();
-      }
-    });
+contactForm.querySelectorAll('input, textarea').forEach(campo => {
+  campo.addEventListener('keydown', function (e) {
+    // Solo bloquear Alt + flechas de navegación
+    if (e.altKey && e.key.startsWith('Arrow')) {
+      e.preventDefault();
+    }
   });
 });
 
