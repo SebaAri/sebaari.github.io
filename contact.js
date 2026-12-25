@@ -6,16 +6,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   contactForm.addEventListener('submit', handleSubmit);
 
-// Evita que Alt + 4 / Alt + 6 / Alt + ArrowLeft retrocedan en el historial o muevan el scroll
-if (contactForm) {
-  contactForm.querySelectorAll('input, textarea').forEach(campo => {
-    campo.addEventListener('keydown', function (e) {
-      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '4' || e.key === '6')) {
-        e.preventDefault();
-      }
-    });
-  });
-}
+document.addEventListener('keydown', function (e) {
+  const esCampoFormulario = e.target && e.target.closest && e.target.closest('#contactForm input, #contactForm textarea');
+  if (!esCampoFormulario) return;
+
+  const teclasBloqueadas = ['ArrowLeft', 'ArrowRight', '4', '6'];
+  if (e.altKey && teclasBloqueadas.includes(e.key)) {
+    e.preventDefault();
+  }
+}, true);
 
 async function handleSubmit(e) {
   e.preventDefault();
