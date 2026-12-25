@@ -7,10 +7,30 @@ document.addEventListener('DOMContentLoaded', function () {
   contactForm.addEventListener('submit', handleSubmit);
 
   // Evita que Alt + 4 (ArrowLeft con Bloq Num apagado) retroceda en el historial o mueva el scroll
+  // y permite insertar '@' mediante Alt + 64
   contactForm.querySelectorAll('input, textarea').forEach(campo => {
+    let altBuffer = '';
+
     campo.addEventListener('keydown', function (e) {
       if (e.altKey && (e.key === 'ArrowLeft' || e.key === '4' || e.key === '6')) {
         e.preventDefault();
+      }
+
+      if (e.altKey && /^[0-9]$/.test(e.key)) {
+        altBuffer += e.key;
+      }
+    });
+
+    campo.addEventListener('keyup', function (e) {
+      if (e.key === 'Alt') {
+        if (altBuffer === '64') {
+          const start = campo.selectionStart ?? campo.value.length;
+          const end = campo.selectionEnd ?? campo.value.length;
+          campo.value = campo.value.slice(0, start) + '@' + campo.value.slice(end);
+          campo.selectionStart = campo.selectionEnd = start + 1;
+          campo.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        altBuffer = '';
       }
     });
   });
