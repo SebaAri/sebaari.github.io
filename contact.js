@@ -8,8 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 contactForm.querySelectorAll('input, textarea').forEach(campo => {
   campo.addEventListener('keydown', function (e) {
-    // Solo bloquear Alt + flechas de navegación
-    if (e.altKey && e.key.startsWith('Arrow')) {
+    if (e.altKey && e.key.startsWith('Arrow')) {   // solo flechas
       e.preventDefault();
     }
   });
