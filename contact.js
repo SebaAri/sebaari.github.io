@@ -4,9 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
-  contactForm.addEventListener('submit', handleSubmit);
-
-document.addEventListener('keydown', function (e) {
+ document.addEventListener('keydown', function (e) {
   const esCampoFormulario = e.target && e.target.closest && e.target.closest('#contactForm input, #contactForm textarea');
   if (!esCampoFormulario) return;
 
@@ -15,6 +13,11 @@ document.addEventListener('keydown', function (e) {
     e.preventDefault();
   }
 }, true);
+
+
+arregla este código
+  });
+});
 
 async function handleSubmit(e) {
   e.preventDefault();
