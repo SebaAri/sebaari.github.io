@@ -4,25 +4,23 @@ document.addEventListener('DOMContentLoaded', function () {
   const contactForm = document.getElementById('contactForm');
   if (!contactForm) return;
 
- document.addEventListener('keydown', function (e) {
-  const esCampoFormulario = e.target && e.target.closest && e.target.closest('#contactForm input, #contactForm textarea');
-  if (!esCampoFormulario) return;
+  document.addEventListener('keydown', function (e) {
+    const esCampoFormulario = e.target && e.target.closest && e.target.closest('#contactForm input, #contactForm textarea');
+    if (!esCampoFormulario) return;
 
-  const teclasBloqueadas = ['ArrowLeft', 'ArrowRight', '4', '6'];
-  if (e.altKey && teclasBloqueadas.includes(e.key)) {
-    e.preventDefault();
-  }
-}, true);
+    const teclasBloqueadas = ['ArrowLeft', 'ArrowRight', '4', '6'];
+    if (e.altKey && teclasBloqueadas.includes(e.key)) {
+      e.preventDefault();
+    }
+  }, true);
 
-
-arregla este código
-  });
+  contactForm.addEventListener('submit', handleSubmit);
 });
 
 async function handleSubmit(e) {
   e.preventDefault();
 
-  const form = e.target;
+  const form = e.currentTarget;
   const submitBtn = document.getElementById('submitBtn');
   const formMessage = document.getElementById('formMessage');
   const formData = new FormData(form);
@@ -42,6 +40,10 @@ async function handleSubmit(e) {
       signal: controller.signal,
       redirect: 'follow' // Apps Script redirige; hay que seguirlo
     });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
 
     const result = await response.json();
 
@@ -65,25 +67,32 @@ async function handleSubmit(e) {
 }
 
 function setLoadingState(btn, isLoading) {
+  if (!btn) return;
   const btnText = btn.querySelector('span');
   const btnIcon = btn.querySelector('i');
   btn.disabled = isLoading;
-  if (isLoading) {
-    btnText.textContent = 'Enviando...';
-    btnIcon.className = 'fa-solid fa-spinner fa-spin';
-  } else {
-    btnText.textContent = 'Enviar mensaje';
-    btnIcon.className = 'fa-solid fa-paper-plane';
+
+  if (btnText) {
+    btnText.textContent = isLoading ? 'Enviando...' : 'Enviar mensaje';
+  }
+  if (btnIcon) {
+    btnIcon.className = isLoading ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-paper-plane';
   }
 }
 
+let messageTimeoutId = null;
+
 function showMessage(element, text, type) {
+  if (!element) return;
   element.textContent = text;
   element.className = `form-message ${type}`;
   element.style.display = 'block';
-  setTimeout(() => hideMessage(element), 6000);
+
+  clearTimeout(messageTimeoutId);
+  messageTimeoutId = setTimeout(() => hideMessage(element), 6000);
 }
 
 function hideMessage(element) {
+  if (!element) return;
   element.style.display = 'none';
 }
