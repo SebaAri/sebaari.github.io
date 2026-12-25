@@ -6,13 +6,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   contactForm.addEventListener('submit', handleSubmit);
 
-contactForm.querySelectorAll('input, textarea').forEach(campo => {
-  campo.addEventListener('keydown', function (e) {
-    if (e.altKey && e.key.startsWith('Arrow')) {   // solo flechas
-      e.preventDefault();
-    }
+// Evita que Alt + 4 / Alt + 6 / Alt + ArrowLeft retrocedan en el historial o muevan el scroll
+if (contactForm) {
+  contactForm.querySelectorAll('input, textarea').forEach(campo => {
+    campo.addEventListener('keydown', function (e) {
+      if (e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === '4' || e.key === '6')) {
+        e.preventDefault();
+      }
+    });
   });
-});
+}
 
 async function handleSubmit(e) {
   e.preventDefault();
